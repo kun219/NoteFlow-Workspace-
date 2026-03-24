@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Notes SPA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-logo">N</div>
+        <div class="brand-name">NoteFlow Workspace</div>
+        <button id="newNoteBtn" class="btn">+ 新建笔记</button>
+      </div>
+      <div class="topbar-center">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="globalSearch" type="search" placeholder="搜索笔记 (Ctrl+K)" />
+        </div>
+        <button id="openAiBtn" class="btn subtle">AI 助手</button>
+      </div>
+      <div class="user-system">
+        <button id="userMenuBtn" class="user-btn">
+          <span id="userName">Admin</span>
+          <span class="avatar">A</span>
+        </button>
+        <div id="userMenu" class="user-menu hidden">
+          <button data-user="Admin">切换到 Admin</button>
+          <button data-user="Guest">切换到 Guest</button>
+          <button data-user="Editor">切换到 Editor</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title-row">
+            <h3>文件夹</h3>
+            <div class="sidebar-actions">
+              <button id="addFolderBtn" class="icon-btn" title="新建文件夹">＋</button>
+            </div>
+          </div>
+          <div class="sidebar-filters">
+            <button id="filterAllBtn" class="chip active">全部</button>
+            <button id="filterFavBtn" class="chip">收藏</button>
+          </div>
+        </div>
+        <div id="folderTree" class="folder-tree"></div>
+      </aside>
+
+      <main class="editor-shell">
+        <header class="editor-header">
+          <input id="noteTitle" class="title-input" placeholder="无标题" />
+          <div class="editor-actions">
+            <button id="favoriteBtn" class="btn subtle">☆ 收藏</button>
+            <button id="saveBtn" class="btn">保存</button>
+          </div>
+        </header>
+        <section
+          id="editor"
+          class="editor"
+          contenteditable="true"
+          spellcheck="true"
+        ></section>
+
+        <div id="slashMenu" class="floating-menu hidden"></div>
+        <div id="selectToolbar" class="selection-toolbar hidden">
+          <button data-action="polish">润色</button>
+          <button data-action="continue">扩写</button>
+          <button data-action="summarize">总结</button>
+        </div>
+
+        <section class="backlinks">
+          <h3>Backlinks</h3>
+          <div id="backlinksList" class="backlinks-list"></div>
+        </section>
+      </main>
+
+      <aside id="aiPanel" class="ai-panel hidden-panel">
+        <div class="ai-header">
+          <div>
+            <h3>AI 助手</h3>
+            <p class="ai-subtitle">上下文默认读取当前笔记</p>
+          </div>
+          <button id="toggleAiBtn" class="btn subtle">关闭</button>
+        </div>
+        <div class="ai-session-section">
+          <button id="newSessionBtn" class="btn subtle">+ 新会话</button>
+          <div class="ai-mode-switch">
+            <button class="ai-mode-btn active" data-ai-mode="current">仅当前笔记</button>
+            <button class="ai-mode-btn" data-ai-mode="global">全库检索</button>
+            <button class="ai-mode-btn" data-ai-mode="clean">清空上下文</button>
+          </div>
+          <div class="ai-tools">
+            <button class="ai-tool-btn" data-ai-tool="summary">总结当前笔记</button>
+            <button class="ai-tool-btn" data-ai-tool="outline">生成学习大纲</button>
+            <button class="ai-tool-btn" data-ai-tool="quiz">生成测验题</button>
+            <button class="ai-tool-btn" data-ai-tool="rewrite">学术化改写</button>
+            <button class="ai-tool-btn" data-ai-tool="translate">中英翻译</button>
+            <button class="ai-tool-btn" data-ai-tool="action">提取行动项</button>
+          </div>
+          <div class="history-title">历史会话</div>
+          <div id="aiHistory" class="ai-history"></div>
+        </div>
+        <div id="aiChat" class="ai-chat"></div>
+        <form id="aiForm" class="ai-form">
+          <textarea
+            id="aiInput"
+            rows="3"
+            placeholder="问我：当前笔记有哪些重点？"
+          ></textarea>
+          <button class="btn" type="submit">发送</button>
+        </form>
+      </aside>
+    </div>
+
+    <div id="uiModal" class="ui-modal hidden">
+      <div class="ui-modal-card">
+        <div class="ui-modal-head">
+          <span id="uiModalIcon" class="ui-modal-icon">i</span>
+          <h4 id="uiModalTitle">提示</h4>
+        </div>
+        <p id="uiModalDesc"></p>
+        <input id="uiModalInput" class="ui-modal-input hidden" />
+        <div class="ui-modal-actions">
+          <button id="uiModalCancel" class="btn subtle">取消</button>
+          <button id="uiModalConfirm" class="btn">确定</button>
+        </div>
+      </div>
+    </div>
+    <div id="uiToast" class="ui-toast hidden"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js/lib/common.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
